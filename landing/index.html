@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ViviendaYa — Simulador de Crédito MiVivienda</title>
+
+    <!-- Favicon y color de tema -->
+    <link rel="icon" type="image/png" href="assets/images/viviendaYa.png" />
+    <meta name="theme-color" content="#19518a" />
+
+    <!-- Fuente Inter y Tailwind CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+            colors: {
+              'vy-blue': '#19518a',
+              'vy-blue-dark': '#12324a',
+              'vy-blue-light': '#2b78b3'
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <meta name="description" content="ViviendaYa: simulaciones rápidas y transparentes del Nuevo Crédito MiVivienda para asesores en punto de venta." />
+    <style>
+      /* Grid background for hero - updated to new blue palette */
+      .grid-bg {
+        background-image: linear-gradient(135deg, rgba(18,50,74,0.95), rgba(25,81,138,0.92)),
+          linear-gradient(0deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+        background-size: cover, 40px 40px, 40px 40px;
+      }
+      /* Modernizar sombras */
+      .card-shadow { box-shadow: 0 12px 30px rgba(25,81,138,0.12); }
+      .avatar { width:72px;height:72px;border-radius:9999px;object-fit:cover; }
+      /* simple modal style */
+      .modal-backdrop { background: rgba(2,6,23,0.6); }
+
+      /* Slightly rounder buttons for modern feel */
+      .btn-pill { border-radius: 9999px; }
+
+      /* Improve header spacing */
+      header .logo-img { width:44px; height:44px; object-fit:contain; }
+
+      /* Video thumbnail styling */
+      .video-thumb { width:100%; aspect-ratio: 16/9; object-fit: cover; display:block; cursor: pointer; }
+    </style>
+  </head>
+  <body class="antialiased text-gray-800 font-sans">
+    <!-- Header (color personalizado y CTA único) -->
+    <header style="background-color:#202a36;" class="border-b">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <!-- Logo image (viviendaYa.png) -->
+          <img src="assets/images/viviendaYa.png" alt="ViviendaYa" class="logo-img rounded-md" />
+          <div>
+            <h1 class="text-base font-semibold text-white">ViviendaYa</h1>
+            <p class="text-xs text-gray-300">Simulador rápido y normativamente transparente</p>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <!-- CTA único -->
+          <a href="https://vocal-monstera-ef4f92.netlify.app/" target="_blank" rel="noopener" class="bg-white text-[#202a36] px-5 py-2 rounded-full font-semibold shadow btn-pill">COMENZAR AHORA</a>
+        </nav>
+        <!-- CTA visible en móviles -->
+        <div class="md:hidden">
+          <a href="https://vocal-monstera-ef4f92.netlify.app/" target="_blank" rel="noopener" class="bg-white text-[#202a36] px-3 py-2 rounded-full font-semibold shadow btn-pill">COMENZAR AHORA</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="grid-bg text-white">
+      <div class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center max-w-3xl mx-auto">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight">Respuestas inmediatas para<br class="hidden md:inline"> tu punto de venta</h2>
+          <p class="mt-4 text-gray-200 max-w-2xl mx-auto">Simulaciones rápidas y normativamente transparentes del Nuevo Crédito MiVivienda —cronogramas, TCEA, impacto del Bono Techo Propio y más— para asesores en casetas y puntos de atención.</p>
+          <div class="mt-8 flex justify-center">
+            <a href="https://vocal-monstera-ef4f92.netlify.app/" target="_blank" rel="noopener" class="bg-white text-[#202a36] px-8 py-3 rounded-full font-semibold btn-pill shadow-lg">COMENZAR AHORA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+      <!-- About -->
+      <section id="about" class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-2xl font-bold">Acerca de ViviendaYa</h3>
+          <p class="mt-4 text-gray-600">ViviendaYa es una herramienta pensada para asesores en puntos de venta. Permite calcular simulaciones con claridad normativa y generar cronogramas y reportes para la gestión comercial.</p>
+
+          <div class="mt-6 grid grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow card-shadow text-center">
+              <div class="text-xl font-bold">50+</div>
+              <div class="text-sm text-gray-500">Casetas conectadas</div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow card-shadow text-center">
+              <div class="text-xl font-bold">99.9%</div>
+              <div class="text-sm text-gray-500">Disponibilidad (estimada)</div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow card-shadow text-center">
+              <div class="text-xl font-bold">30%</div>
+              <div class="text-sm text-gray-500">Aumento en cierres estimado</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center">
+          <img src="assets/images/imagenpersona.jpg" alt="caseta de venta" class="rounded-lg shadow-lg w-full max-w-md" />
+        </div>
+      </section>
+
+      <!-- Video -->
+      <section class="mt-16 text-center">
+        <h3 class="text-xl font-semibold">Mira ViviendaYa en acción</h3>
+        <p class="text-gray-500 mt-2">Breve demo del flujo en caseta</p>
+        <div class="mt-6 flex justify-center">
+          <div class="relative w-full max-w-3xl">
+            <img id="video-thumb" src="https://img.youtube.com/vi/t00LYBpfS9w/hqdefault.jpg" alt="Video demo" class="rounded-lg shadow-lg w-full video-thumb" />
+            <button id="open-video" class="absolute inset-0 m-auto w-20 h-20 rounded-full bg-white text-vy-blue flex items-center justify-center shadow-2xl" style="left:50%;transform:translateX(-50%); top:38%;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="#19518a"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="servicios" class="mt-20">
+        <h3 class="text-2xl font-bold text-center">Nuestros Servicios</h3>
+        <p class="text-gray-500 text-center mt-2">Soluciones para puntos de venta y control comercial</p>
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 shadow card-shadow">
+            <div class="w-12 h-12 bg-vy-blue text-white rounded-lg flex items-center justify-center">💡</div>
+            <h4 class="mt-4 font-semibold">Simulación rápida</h4>
+            <p class="mt-2 text-gray-600 text-sm">Calcula cuotas, cronogramas y comparativos automáticamente.</p>
+            <ul class="mt-3 text-sm text-gray-500 space-y-1">
+              <li>• Método francés vencido</li>
+              <li>• Soporte moneda S/ y US$</li>
+              <li>• Bono Techo Propio</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow card-shadow">
+            <div class="w-12 h-12 bg-vy-blue text-white rounded-lg flex items-center justify-center">🔒</div>
+            <h4 class="mt-4 font-semibold">Cumplimiento normativo</h4>
+            <p class="mt-2 text-gray-600 text-sm">Genera los indicadores obligatorios (TCEA, TREA) listos para mostrar al cliente.</p>
+            <ul class="mt-3 text-sm text-gray-500 space-y-1">
+              <li>• Indicadores oficiales</li>
+              <li>• Reportes y registro de operaciones</li>
+              <li>• Exportable a PDF</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow card-shadow">
+            <div class="w-12 h-12 bg-vy-blue text-white rounded-lg flex items-center justify-center">📊</div>
+            <h4 class="mt-4 font-semibold">Análisis y reportes</h4>
+            <p class="mt-2 text-gray-600 text-sm">Dashboard y métricas para seguimiento comercial.</p>
+            <ul class="mt-3 text-sm text-gray-500 space-y-1">
+              <li>• TIR, VAN, duración</li>
+              <li>• Comparativos entre ofertas</li>
+              <li>• Exportes y filtros</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature / Demo (simplified): imagen con botón overlay 'Comenzar ya' -->
+      <section class="mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="relative bg-white rounded-xl p-6 shadow card-shadow max-w-3xl mx-auto">
+            <!-- Imagen eliminada según solicitud; se mantiene un placeholder para preservar el layout -->
+            <div class="rounded-md w-full h-64 bg-gray-50"></div>
+             <a href="https://vocal-monstera-ef4f92.netlify.app/" target="_blank" rel="noopener" class="absolute bottom-6 right-6 bg-gradient-to-r from-vy-blue to-vy-blue-light text-white px-6 py-3 rounded-full font-semibold shadow-lg btn-pill">Comenzar ya</a>
+           </div>
+         </div>
+       </section>
+
+      <!-- Pricing -->
+      <section id="planes" class="mt-20 text-center">
+        <h3 class="text-2xl font-bold">Elige tu plan</h3>
+        <p class="text-gray-500 mt-2">Planes diseñados para casetas, inmobiliarias y empresas</p>
+        <div class="mt-8 grid md:grid-cols-3 gap-6 items-end">
+          <div class="bg-white rounded-xl p-8 border shadow card-shadow">
+            <div class="text-sm text-gray-500">Inicial</div>
+            <div class="mt-4 text-3xl font-extrabold">S/ 29</div>
+            <p class="text-sm text-gray-500 mt-2">por mes</p>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2 text-left">
+              <li>• Simulaciones básicas</li>
+              <li>• 1 caseta</li>
+              <li>• Soporte email</li>
+            </ul>
+            <a class="mt-6 inline-block bg-gray-100 px-4 py-2 rounded-md">Comenzar</a>
+          </div>
+          <div class="bg-white rounded-xl p-8 border-2 border-vy-blue shadow-2xl transform -translate-y-4">
+            <div class="text-sm text-gray-500">Profesional</div>
+            <div class="mt-4 text-3xl font-extrabold">S/ 59</div>
+            <p class="text-sm text-gray-500 mt-2">por mes</p>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2 text-left">
+              <li>• Simulaciones avanzadas</li>
+              <li>• Multicaseta</li>
+              <li>• Indicadores normativos</li>
+            </ul>
+            <a class="mt-6 inline-block bg-vy-blue text-white px-6 py-2 rounded-full">Contratar</a>
+          </div>
+          <div class="bg-white rounded-xl p-8 border shadow card-shadow">
+            <div class="text-sm text-gray-500">Empresarial</div>
+            <div class="mt-4 text-3xl font-extrabold">S/ 129</div>
+            <p class="text-sm text-gray-500 mt-2">por mes</p>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2 text-left">
+              <li>• Integración a CRM</li>
+              <li>• Reportes personalizados</li>
+              <li>• Soporte dedicado</li>
+            </ul>
+            <a class="mt-6 inline-block bg-gray-100 px-4 py-2 rounded-md">Contactar ventas</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="mt-20 text-center">
+        <h3 class="text-2xl font-bold">Lo que dicen nuestros clientes</h3>
+        <div class="mt-8 max-w-2xl mx-auto relative">
+          <div id="testimonials" class="bg-white rounded-xl p-8 shadow card-shadow">
+            <p id="test-text" class="text-gray-700">"ViviendaYa nos ayudó a cerrar más ventas explicando con claridad el impacto real del crédito. Muy fácil de usar en la caseta."</p>
+            <div class="mt-4 flex items-center gap-3">
+              <img src="https://i.pravatar.cc/80?img=10" class="w-12 h-12 rounded-full" alt="cliente" />
+              <div class="text-left">
+                <div class="font-medium">María López</div>
+                <div class="text-xs text-gray-500">Asesora inmobiliaria</div>
+              </div>
+            </div>
+          </div>
+          <button id="prevT" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white rounded-full p-2 shadow">‹</button>
+          <button id="nextT" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white rounded-full p-2 shadow">›</button>
+        </div>
+      </section>
+
+      <!-- CTA Footer short -->
+      <section class="mt-20">
+        <div class="bg-gradient-to-r from-vy-blue to-vy-blue-light rounded-xl p-8 text-white">
+          <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold">¿Listo para transformar tu punto de venta?</h3>
+              <p class="text-gray-100 mt-1">Agenda una demo y veremos cómo integrar ViviendaYa en tu flujo de ventas.</p>
+            </div>
+            <a href="#contacto" class="bg-white text-vy-blue px-5 py-3 rounded-full font-semibold">Pedir demo</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact + footer form -->
+      <section id="contacto" class="mt-16">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-2xl font-bold">Ponte en contacto</h3>
+            <p class="mt-3 text-gray-600">Déjanos tus datos y te contactamos para una demo personalizada.</p>
+            <ul class="mt-6 text-sm text-gray-600 space-y-2">
+              <li>📍 Lima, Perú</li>
+              <li>✉️ ventas@viviendaya.pe</li>
+              <li>📞 +51 900 000 000</li>
+            </ul>
+          </div>
+          <form onsubmit="event.preventDefault(); alert('Gracias — nos contactaremos contigo');" class="bg-white rounded-xl p-6 shadow card-shadow">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input required placeholder="Nombre" class="px-4 py-3 border rounded-md" />
+              <input required type="email" placeholder="Correo" class="px-4 py-3 border rounded-md" />
+              <input placeholder="Empresa / Caseta" class="px-4 py-3 border rounded-md md:col-span-2" />
+              <select class="px-4 py-3 border rounded-md md:col-span-2">
+                <option>Interés</option>
+                <option>Demo</option>
+                <option>Integración</option>
+              </select>
+            </div>
+            <textarea placeholder="Mensaje" class="mt-3 px-4 py-3 border rounded-md w-full" rows="4"></textarea>
+            <div class="mt-4 flex justify-end">
+              <button class="bg-vy-blue text-white px-6 py-2 rounded-full">Enviar mensaje</button>
+            </div>
+          </form>
+        </div>
+
+        <footer class="mt-12 text-sm text-gray-500 text-center">
+          <p>&copy; 2025 ViviendaYa — Cumple la normativa de transparencia del sistema financiero peruano.</p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Footer ajustado al color del toolbar -->
+    <footer class="w-full mt-8 text-sm text-white text-center" style="background-color:#202a36; padding:1rem 0;">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="m-0">&copy; 2025 ViviendaYa — Cumple la normativa de transparencia del sistema financiero peruano.</p>
+      </div>
+    </footer>
+    <!-- Fin footer ajustado -->
+
+    <!-- Video modal -->
+    <div id="video-modal" class="fixed inset-0 hidden items-center justify-center z-50">
+      <div class="absolute inset-0 modal-backdrop"></div>
+      <div class="relative max-w-4xl w-full mx-4">
+        <iframe id="video-iframe" class="w-full h-64 md:h-96 rounded-lg" src="" frameborder="0" allowfullscreen></iframe>
+        <button id="close-video" class="absolute top-3 right-3 bg-white rounded-full p-2 shadow">✕</button>
+      </div>
+    </div>
+
+    <script>
+      // video modal
+      const openBtn = document.getElementById('open-video');
+      const modal = document.getElementById('video-modal');
+      const iframe = document.getElementById('video-iframe');
+      const closeBtn = document.getElementById('close-video');
+      openBtn && openBtn.addEventListener('click', ()=>{
+        // Nuevo video de demostración (YouTube) — ID: t00LYBpfS9w
+        iframe.src = 'https://www.youtube.com/embed/t00LYBpfS9w?autoplay=1';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      // Abrir modal también al clicar la miniatura
+      const thumb = document.getElementById('video-thumb');
+      thumb && thumb.addEventListener('click', ()=>{ openBtn && openBtn.click(); });
+      closeBtn && closeBtn.addEventListener('click', ()=>{ iframe.src=''; modal.classList.remove('flex'); modal.classList.add('hidden'); });
+
+      // testimonials simple carousel
+      const testimonials = [
+        {text: 'ViviendaYa nos ayudó a cerrar más ventas explicando con claridad el impacto real del crédito.', name:'María López', title:'Asesora inmobiliaria', img:'https://i.pravatar.cc/80?img=10'},
+        {text: 'Excelente herramienta para el punto de venta, respuestas rápidas y transparentes.', name:'Carlos Ruiz', title:'Gerente comercial', img:'https://i.pravatar.cc/80?img=20'},
+        {text: 'Facilita la conversación con el cliente y cumple la normativa.', name:'Luis García', title:'Asesor', img:'https://i.pravatar.cc/80?img=6'}
+      ];
+      let idx = 0;
+      const testText = document.getElementById('test-text');
+      const prev = document.getElementById('prevT');
+      const next = document.getElementById('nextT');
+      function renderTest(i){
+        const t = testimonials[i];
+        testText.textContent = '"'+t.text+'"';
+        // update avatar and name
+        const img = document.querySelector('#testimonials img');
+        const name = document.querySelector('#testimonials .font-medium');
+        const title = document.querySelector('#testimonials .text-xs');
+        if(img) img.src = t.img;
+        if(name) name.textContent = t.name;
+        if(title) title.textContent = t.title;
+      }
+      prev && prev.addEventListener('click', ()=>{ idx = (idx-1+testimonials.length)%testimonials.length; renderTest(idx); });
+      next && next.addEventListener('click', ()=>{ idx = (idx+1)%testimonials.length; renderTest(idx); });
+      setInterval(()=>{ idx = (idx+1)%testimonials.length; renderTest(idx); }, 6000);
+
+      // init
+      renderTest(0);
+    </script>
+  </body>
+</html>
